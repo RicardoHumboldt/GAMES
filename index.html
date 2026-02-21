@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grammar Games 🎮 Adverbs & Questions</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --white:#fff;
+  --bg:#F8FAFE;
+  --ink:#0A0E1A;
+  --ink2:#4B5563;
+  --ink3:#9CA3AF;
+  --blue:#2563EB;--blue-l:#DBEAFE;--blue-m:#93C5FD;
+  --purple:#7C3AED;--purple-l:#EDE9FE;--purple-m:#C4B5FD;
+  --pink:#DB2777;--pink-l:#FCE7F3;--pink-m:#F9A8D4;
+  --green:#059669;--green-l:#D1FAE5;--green-m:#6EE7B7;
+  --orange:#D97706;--orange-l:#FEF3C7;--orange-m:#FCD34D;
+  --red:#DC2626;--red-l:#FEE2E2;
+  --teal:#0891B2;--teal-l:#CFFAFE;
+  --rad:14px;--rad-lg:22px;
+  --sh:0 2px 16px rgba(10,14,26,.08);
+  --sh-lg:0 8px 40px rgba(10,14,26,.13);
+}
+body{font-family:'Nunito',sans-serif;background:#fff;color:var(--ink);overflow-x:hidden;}
+
+/* ── LANDING ── */
+.landing{
+  min-height:100vh;
+  background:#fff;
+  padding:40px 20px 60px;
+  display:flex;flex-direction:column;align-items:center;
+}
+.land-top{text-align:center;margin-bottom:48px;}
+.land-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,var(--blue),var(--purple));
+  color:#fff;border-radius:999px;padding:7px 22px;
+  font-size:.78rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;
+  margin-bottom:18px;box-shadow:0 4px 20px rgba(37,99,235,.35);
+  animation:popBounce .7s cubic-bezier(.34,1.56,.64,1) both;
+}
+.land-h1{
+  font-family:'Fredoka One',cursive;
+  font-size:clamp(2.6rem,8vw,5.2rem);
+  line-height:1.05;color:var(--ink);
+  animation:popBounce .7s cubic-bezier(.34,1.56,.64,1) .1s both;
+}
+.land-h1 .c1{color:var(--blue);}
+.land-h1 .c2{color:var(--purple);}
+.land-h1 .c3{color:var(--pink);}
+.land-sub{
+  font-size:1.1rem;color:var(--ink2);max-width:520px;
+  margin:14px auto 0;font-weight:600;
+  animation:fadeUp .6s ease .2s both;
+}
+.topic-chips{
+  display:flex;justify-content:center;gap:12px;flex-wrap:wrap;
+  margin-top:22px;animation:fadeUp .6s ease .3s both;
+}
+.tc{padding:8px 20px;border-radius:999px;font-size:.85rem;font-weight:800;border:2.5px solid;}
+.tc-b{background:var(--blue-l);border-color:var(--blue-m);color:var(--blue);}
+.tc-p{background:var(--purple-l);border-color:var(--purple-m);color:var(--purple);}
+
+/* GAME CARDS GRID */
+.games-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:24px;max-width:1000px;width:100%;
+}
+.game-card{
+  background:#fff;
+  border-radius:var(--rad-lg);
+  border:3px solid #E5E7EB;
+  overflow:hidden;
+  box-shadow:var(--sh);
+  cursor:pointer;
+  transition:transform .22s cubic-bezier(.34,1.56,.64,1),box-shadow .22s,border-color .22s;
+  animation:fadeUp .5s ease both;
+}
+.game-card:hover{transform:translateY(-8px) scale(1.02);box-shadow:var(--sh-lg);}
+.gc-banner{height:120px;display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative;overflow:hidden;}
+.gc-banner::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,.12);}
+.gc-b1{background:linear-gradient(135deg,#DBEAFE,#EDE9FE);}
+.gc-b2{background:linear-gradient(135deg,#FCE7F3,#FEF3C7);}
+.gc-b3{background:linear-gradient(135deg,#D1FAE5,#CFFAFE);}
+.gc-b4{background:linear-gradient(135deg,#EDE9FE,#FCE7F3);}
+.gc-b5{background:linear-gradient(135deg,#FEF3C7,#DBEAFE);}
+.gc-body{padding:22px 20px;}
+.gc-num{font-size:.72rem;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:var(--ink3);margin-bottom:6px;}
+.gc-title{font-family:'Fredoka One',cursive;font-size:1.5rem;color:var(--ink);margin-bottom:6px;}
+.gc-desc{font-size:.88rem;color:var(--ink2);font-weight:600;line-height:1.5;margin-bottom:16px;}
+.gc-topics{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;}
+.gt{padding:3px 10px;border-radius:999px;font-size:.72rem;font-weight:800;text-transform:uppercase;}
+.gt-a{background:var(--blue-l);color:var(--blue);}
+.gt-q{background:var(--purple-l);color:var(--purple);}
+.gc-btn{
+  display:block;width:100%;padding:11px;border-radius:12px;border:none;
+  font-family:'Nunito',sans-serif;font-weight:900;font-size:.95rem;cursor:pointer;
+  transition:.2s;
+}
+.gc-btn:hover{filter:brightness(1.1);transform:scale(1.02);}
+.btn-blue{background:linear-gradient(135deg,var(--blue),#4F46E5);color:#fff;box-shadow:0 4px 14px rgba(37,99,235,.3);}
+.btn-pink{background:linear-gradient(135deg,var(--pink),#9333EA);color:#fff;box-shadow:0 4px 14px rgba(219,39,119,.3);}
+.btn-green{background:linear-gradient(135deg,var(--green),#0891B2);color:#fff;box-shadow:0 4px 14px rgba(5,150,105,.3);}
+.btn-purple{background:linear-gradient(135deg,var(--purple),var(--pink));color:#fff;box-shadow:0 4px 14px rgba(124,58,237,.3);}
+.btn-orange{background:linear-gradient(135deg,var(--orange),#DC2626);color:#fff;box-shadow:0 4px 14px rgba(217,119,6,.3);}
+
+/* ── GAME SCREENS ── */
+.game-screen{display:none;min-height:100vh;padding:0 0 60px;}
+.game-screen.active{display:block;}
+
+.gs-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.95);backdrop-filter:blur(12px);
+  border-bottom:2px solid #EEF2FF;
+  display:flex;align-items:center;gap:14px;
+  padding:14px 20px;box-shadow:0 2px 12px rgba(10,14,26,.07);
+}
+.gs-back{
+  background:var(--bg);border:2px solid #E5E7EB;border-radius:10px;
+  padding:7px 14px;font-family:'Nunito',sans-serif;font-weight:800;
+  font-size:.85rem;cursor:pointer;transition:.2s;color:var(--ink2);
+}
+.gs-back:hover{background:var(--blue-l);border-color:var(--blue-m);color:var(--blue);}
+.gs-title{font-family:'Fredoka One',cursive;font-size:1.3rem;flex:1;}
+.gs-score-bar{display:flex;align-items:center;gap:10px;}
+.score-pill{
+  background:linear-gradient(135deg,var(--blue),var(--purple));
+  color:#fff;border-radius:999px;
+  padding:5px 16px;font-weight:900;font-size:.9rem;
+  box-shadow:0 2px 10px rgba(37,99,235,.3);
+}
+.lives-display{font-size:1.3rem;letter-spacing:2px;}
+
+.gs-body{max-width:820px;margin:0 auto;padding:32px 20px;}
+
+/* ── ANIMATIONS ── */
+@keyframes popBounce{from{opacity:0;transform:scale(.7);}80%{transform:scale(1.07);}to{opacity:1;transform:scale(1);}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px);}to{opacity:1;transform:none;}}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-8px);}75%{transform:translateX(8px);}}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+@keyframes spin{from{transform:rotate(0);}to{transform:rotate(360deg);}}
+@keyframes heartbeat{0%,100%{transform:scale(1);}50%{transform:scale(1.3);}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-30px);}to{opacity:1;transform:none;}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 rgba(37,99,235,0);}50%{box-shadow:0 0 24px rgba(37,99,235,.4);}}
+@keyframes countUp{from{transform:scale(1.5);color:var(--green);}to{transform:scale(1);}}
+@keyframes dropIn{from{opacity:0;transform:translateY(-40px);}to{opacity:1;transform:none;}}
+@keyframes zoomIn{from{opacity:0;transform:scale(0);}to{opacity:1;transform:scale(1);}}
+@keyframes pulse2{0%,100%{transform:scale(1);}50%{transform:scale(1.06);}}
+@keyframes rainDrop{0%{transform:translateY(-60px);opacity:0;}20%{opacity:1;}100%{transform:translateY(110vh);opacity:0;}}
+@keyframes wobble{0%,100%{transform:rotate(0deg);}20%{transform:rotate(-5deg);}60%{transform:rotate(5deg);}}
+@keyframes flash{0%,100%{opacity:1;}50%{opacity:.3;}}
+
+/* confetti */
+.cf-container{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;}
+.cf-p{position:absolute;animation:rainDrop var(--dur,1.5s) ease var(--delay,0s) forwards;border-radius:var(--br,2px);}
+
+/* ============================================================
+   GAME 1 — FREQUENCY FLICKER (Speed Flash Quiz)
+============================================================ */
+#game1 .gs-body{}
+.flicker-stage{
+  background:linear-gradient(135deg,#EEF2FF,#F5F3FF);
+  border-radius:var(--rad-lg);padding:32px 24px;
+  text-align:center;margin-bottom:24px;
+  border:3px solid #C7D2FE;box-shadow:var(--sh);
+  min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.flicker-sentence{font-size:1.4rem;font-weight:800;line-height:1.5;color:var(--ink);margin-bottom:8px;}
+.flicker-blank{
+  display:inline-block;min-width:120px;height:36px;
+  border-bottom:4px solid var(--blue);
+  font-size:1.4rem;font-weight:900;color:var(--blue);
+  vertical-align:middle;text-align:center;padding:0 8px;
+}
+.flicker-timer-ring{
+  width:70px;height:70px;position:relative;margin:0 auto 16px;
+}
+.flicker-timer-ring svg{transform:rotate(-90deg);}
+.ftr-track{fill:none;stroke:#E5E7EB;stroke-width:6;}
+.ftr-fill{fill:none;stroke:var(--blue);stroke-width:6;stroke-linecap:round;transition:stroke-dashoffset .1s linear,stroke .3s;}
+.ftr-num{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:'Fredoka One',cursive;font-size:1.3rem;color:var(--blue);
+}
+.flicker-choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;}
+.fc-btn{
+  padding:14px 16px;border-radius:14px;
+  border:3px solid #E5E7EB;background:#F9FAFB;
+  font-family:'Nunito',sans-serif;font-weight:800;font-size:1rem;
+  cursor:pointer;transition:.18s;position:relative;overflow:hidden;
+}
+.fc-btn::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,0);transition:.2s;}
+.fc-btn:hover:not(:disabled){background:var(--blue-l);border-color:var(--blue-m);transform:translateY(-3px);box-shadow:0 6px 16px rgba(37,99,235,.2);}
+.fc-btn.hit{background:var(--green-l);border-color:var(--green-m);color:var(--green);animation:heartbeat .4s ease;}
+.fc-btn.miss{background:var(--red-l);border-color:#FCA5A5;color:var(--red);animation:shake .4s ease;}
+.fc-btn:disabled{cursor:default;}
+.streak-display{
+  background:linear-gradient(135deg,var(--orange-l),#FFF7ED);
+  border:2px solid var(--orange-m);border-radius:12px;
+  padding:10px 20px;text-align:center;font-weight:900;font-size:1rem;
+  color:var(--orange);
+}
+.combo-burst{
+  position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-family:'Fredoka One',cursive;font-size:3rem;
+  color:var(--orange);pointer-events:none;z-index:300;
+  animation:popBounce .5s ease forwards,fadeUp .5s ease .4s forwards;
+  opacity:1;
+}
+.flicker-result{
+  background:linear-gradient(135deg,#EEF2FF,#F5F3FF);
+  border-radius:var(--rad-lg);padding:32px;text-align:center;
+  border:3px solid #C7D2FE;display:none;
+}
+.result-trophy{font-size:4rem;animation:bounce 1s ease infinite;}
+.result-score{font-family:'Fredoka One',cursive;font-size:3rem;color:var(--blue);margin:8px 0;}
+.result-msg{font-size:1.1rem;font-weight:700;color:var(--ink2);margin-bottom:20px;}
+
+/* ============================================================
+   GAME 2 — QUESTION BUILDER RACE (Tap-to-Build with Clock)
+============================================================ */
+#game2 .race-stage{
+  background:#fff;border-radius:var(--rad-lg);
+  border:3px solid #EEF2FF;box-shadow:var(--sh);
+  padding:28px 24px;margin-bottom:20px;
+}
+.race-prompt{
+  background:linear-gradient(135deg,var(--purple-l),var(--pink-l));
+  border-radius:14px;padding:16px 20px;
+  font-size:.92rem;font-weight:700;color:var(--ink2);
+  margin-bottom:20px;border:2px solid var(--purple-m);
+}
+.race-build-zone{
+  min-height:58px;border:2.5px dashed #C7D2FE;border-radius:14px;
+  background:var(--bg);padding:10px 14px;
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  margin-bottom:16px;transition:border-color .2s;
+}
+.race-build-zone.has-w{border-color:var(--blue-m);border-style:solid;}
+.rbz-ph{color:var(--ink3);font-size:.9rem;font-weight:600;}
+.r-placed{
+  padding:7px 16px;border-radius:10px;
+  background:var(--purple-l);border:2px solid var(--purple-m);
+  font-weight:800;font-size:.92rem;cursor:pointer;
+  transition:.15s;animation:dropIn .25s ease;
+}
+.r-placed:hover{background:var(--red-l);border-color:#FCA5A5;}
+.race-word-pool{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;}
+.race-w{
+  padding:9px 18px;border-radius:12px;
+  background:#fff;border:2.5px solid #CBD5E1;
+  font-weight:800;font-size:.92rem;cursor:pointer;
+  transition:.18s;
+}
+.race-w:hover:not(.used){background:var(--blue-l);border-color:var(--blue-m);transform:translateY(-3px);box-shadow:0 4px 12px rgba(37,99,235,.2);}
+.race-w.used{opacity:.3;pointer-events:none;}
+.race-clock{
+  display:flex;align-items:center;gap:10px;
+  background:var(--bg);border-radius:12px;padding:10px 16px;
+  border:2px solid #E5E7EB;margin-bottom:12px;
+}
+.rc-label{font-size:.82rem;font-weight:800;color:var(--ink3);}
+.rc-bar{flex:1;height:10px;background:#E5E7EB;border-radius:999px;overflow:hidden;}
+.rc-fill{height:100%;background:linear-gradient(90deg,var(--green),var(--blue));border-radius:999px;transition:width .25s linear;}
+.rc-fill.warn{background:linear-gradient(90deg,var(--orange),var(--red));}
+.rc-num{font-weight:900;font-size:1rem;color:var(--blue);width:30px;text-align:right;}
+.race-info-bar{
+  display:flex;gap:16px;justify-content:center;flex-wrap:wrap;
+  margin-bottom:24px;
+}
+.rib{
+  background:var(--bg);border-radius:12px;padding:8px 20px;
+  border:2px solid #E5E7EB;font-weight:800;text-align:center;
+}
+.rib-num{font-family:'Fredoka One',cursive;font-size:1.8rem;line-height:1;}
+.rib-lbl{font-size:.72rem;color:var(--ink3);text-transform:uppercase;letter-spacing:.5px;}
+.race-feedback{
+  padding:14px 18px;border-radius:12px;font-weight:800;font-size:.97rem;
+  margin-top:12px;display:none;animation:dropIn .3s ease;
+}
+.rf-ok{background:var(--green-l);color:#065F46;border:2px solid var(--green-m);display:block;}
+.rf-no{background:var(--red-l);color:#7F1D1D;border:2px solid #FCA5A5;display:block;}
+.race-progress{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap;}
+.rp-dot{width:22px;height:22px;border-radius:50%;background:#E5E7EB;border:2px solid #CBD5E1;transition:.3s;}
+.rp-dot.done{background:var(--green);border-color:var(--green-m);}
+.rp-dot.active{background:var(--blue);border-color:var(--blue-m);animation:pulse2 1s ease infinite;}
+.rp-dot.fail{background:var(--red);border-color:#FCA5A5;}
+
+/* ============================================================
+   GAME 3 — FREQUENCY CHAIN (Connect-the-Chain)
+============================================================ */
+#game3 .chain-intro{
+  text-align:center;padding:20px 0;
+}
+.chain-canvas-wrap{
+  background:linear-gradient(160deg,#F8F9FF,#FEFCFF);
+  border-radius:var(--rad-lg);border:3px solid #EEF2FF;
+  padding:28px 20px;margin-bottom:20px;box-shadow:var(--sh);
+}
+.chain-scale{
+  display:flex;align-items:stretch;
+  border-radius:14px;overflow:hidden;
+  box-shadow:var(--sh-lg);margin-bottom:28px;
+  border:3px solid #E5E7EB;height:54px;
+}
+.cs-seg{
+  flex:1;display:flex;align-items:center;justify-content:center;
+  font-size:.78rem;font-weight:900;text-transform:uppercase;letter-spacing:.4px;
+  border-right:2px solid rgba(255,255,255,.5);transition:.3s;
+  position:relative;
+}
+.cs-seg:last-child{border-right:none;}
+.cs-seg.highlight{transform:scaleY(1.15);z-index:2;box-shadow:0 0 20px rgba(0,0,0,.15);}
+.cs-always{background:#2563EB;color:#fff;}
+.cs-usually{background:#7C3AED;color:#fff;}
+.cs-often{background:#0891B2;color:#fff;}
+.cs-sometimes{background:#059669;color:#fff;}
+.cs-rarely{background:#D97706;color:#fff;}
+.cs-never{background:#DC2626;color:#fff;}
+
+.chain-word{
+  display:inline-block;
+  padding:12px 22px;border-radius:14px;font-size:1.1rem;font-weight:900;
+  background:#fff;border:3px solid #E5E7EB;
+  margin:0 auto 20px;box-shadow:var(--sh);
+  animation:dropIn .4s ease;
+}
+.chain-question{font-family:'Fredoka One',cursive;font-size:1.5rem;margin-bottom:6px;color:var(--ink);}
+.chain-sub{font-size:.95rem;color:var(--ink2);font-weight:600;margin-bottom:20px;}
+
+.chain-slots{
+  display:flex;gap:14px;flex-wrap:wrap;justify-content:center;
+}
+.chain-slot{
+  padding:12px 20px;border-radius:14px;
+  border:3px dashed #C7D2FE;background:var(--bg);
+  font-weight:800;font-size:1rem;cursor:pointer;
+  transition:.2s;min-width:120px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.chain-slot:hover{background:var(--blue-l);border-color:var(--blue-m);}
+.chain-slot.chain-ok{background:var(--green-l);border-color:var(--green-m);color:var(--green);border-style:solid;animation:heartbeat .4s ease;}
+.chain-slot.chain-no{background:var(--red-l);border-color:#FCA5A5;color:var(--red);border-style:solid;animation:shake .4s ease;}
+
+.chain-streak{
+  text-align:center;margin-bottom:16px;
+}
+.chain-fire{font-size:2rem;animation:wobble .6s ease infinite;}
+.chain-round{
+  background:linear-gradient(135deg,var(--orange-l),#FFF7ED);
+  border-radius:12px;padding:10px 20px;
+  border:2px solid var(--orange-m);font-weight:900;
+  color:var(--orange);text-align:center;margin-bottom:16px;
+}
+.chain-example{
+  background:var(--blue-l);border-radius:12px;padding:12px 18px;
+  border:2px solid var(--blue-m);font-size:.92rem;font-weight:700;
+  color:var(--blue);margin-top:12px;display:none;
+  animation:fadeUp .3s ease;
+}
+.chain-example.show{display:block;}
+
+/* ============================================================
+   GAME 4 — QUESTION DETECTIVE (Scene Investigation)
+============================================================ */
+#game4 .det-scene{
+  background:linear-gradient(160deg,#1e1b4b,#312e81,#4C1D95);
+  border-radius:var(--rad-lg);padding:28px 24px;
+  margin-bottom:20px;color:#fff;
+  box-shadow:var(--sh-lg);position:relative;overflow:hidden;
+}
+#game4 .det-scene::before{
+  content:'🔍';position:absolute;right:20px;top:10px;
+  font-size:5rem;opacity:.1;
+}
+.det-badge{
+  display:inline-block;
+  background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);
+  border-radius:999px;padding:4px 14px;font-size:.72rem;font-weight:800;
+  letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;
+}
+.det-case{font-family:'Fredoka One',cursive;font-size:1.6rem;margin-bottom:10px;}
+.det-story{
+  background:rgba(255,255,255,.1);border-radius:12px;
+  padding:14px 18px;font-size:.95rem;font-weight:600;
+  line-height:1.6;margin-bottom:16px;
+  border:1.5px solid rgba(255,255,255,.2);
+}
+.det-story .clue{
+  background:rgba(251,191,36,.25);border-radius:6px;
+  padding:1px 8px;color:#FDE68A;font-weight:800;
+  border:1px solid rgba(251,191,36,.4);
+}
+.det-ask{font-size:1.1rem;font-weight:800;color:#E0E7FF;margin-bottom:16px;}
+
+.det-choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.det-choice{
+  padding:13px 16px;border-radius:14px;
+  background:rgba(255,255,255,.08);
+  border:2px solid rgba(255,255,255,.2);
+  font-family:'Nunito',sans-serif;font-weight:800;font-size:.9rem;
+  color:#fff;cursor:pointer;transition:.2s;text-align:left;
+}
+.det-choice:hover:not(:disabled){background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.5);transform:translateY(-2px);}
+.det-choice.solved{background:rgba(5,150,105,.4);border-color:var(--green-m);animation:heartbeat .4s ease;}
+.det-choice.busted{background:rgba(220,38,38,.4);border-color:#FCA5A5;animation:shake .4s ease;}
+.det-choice:disabled{cursor:default;}
+
+.det-hud{
+  display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap;
+}
+.det-stat{
+  background:#fff;border-radius:12px;padding:10px 20px;
+  border:2px solid #EEF2FF;flex:1;text-align:center;
+  box-shadow:var(--sh);min-width:90px;
+}
+.ds-num{font-family:'Fredoka One',cursive;font-size:1.8rem;color:var(--purple);}
+.ds-lbl{font-size:.72rem;color:var(--ink3);text-transform:uppercase;font-weight:800;letter-spacing:.4px;}
+
+.det-clue-reveal{
+  background:rgba(255,255,255,.1);border-radius:12px;
+  padding:12px 18px;margin-top:12px;
+  border:1.5px solid rgba(255,255,255,.2);
+  font-size:.9rem;font-weight:700;color:#E0E7FF;
+  display:none;animation:fadeUp .3s ease;
+}
+.det-clue-reveal.show{display:block;}
+.det-clue-reveal .why{color:#FDE68A;font-weight:900;}
+
+.det-progress{
+  display:flex;gap:8px;justify-content:center;margin-bottom:20px;
+}
+.det-pip{
+  width:36px;height:8px;border-radius:999px;
+  background:#E5E7EB;transition:.3s;
+}
+.det-pip.done-ok{background:var(--green);}
+.det-pip.done-no{background:var(--red);}
+.det-pip.active{background:var(--purple);animation:pulse2 1s infinite;}
+
+.det-result{
+  background:linear-gradient(135deg,#1e1b4b,#312e81);
+  border-radius:var(--rad-lg);padding:36px;text-align:center;
+  color:#fff;border:3px solid rgba(255,255,255,.2);display:none;
+}
+.dr-rank{font-size:3.5rem;margin-bottom:12px;}
+.dr-title{font-family:'Fredoka One',cursive;font-size:2rem;margin-bottom:8px;}
+.dr-score{font-size:1rem;opacity:.8;margin-bottom:20px;}
+
+/* ============================================================
+   GAME 5 — GRAMMAR INVADERS (Space-style tap game)
+============================================================ */
+#game5 .invaders-wrap{position:relative;}
+.inv-arena{
+  background:linear-gradient(180deg,#0A0E1A 0%,#0F172A 60%,#1E1B4B 100%);
+  border-radius:var(--rad-lg);border:3px solid #312e81;
+  height:480px;position:relative;overflow:hidden;
+  margin-bottom:16px;box-shadow:var(--sh-lg);
+}
+/* stars */
+.inv-arena::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    radial-gradient(1px 1px at 15% 10%,#fff,transparent),
+    radial-gradient(1px 1px at 40% 25%,#fff,transparent),
+    radial-gradient(1px 1px at 65% 8%,#fff,transparent),
+    radial-gradient(1px 1px at 80% 30%,#fff,transparent),
+    radial-gradient(1px 1px at 25% 45%,rgba(255,255,255,.6),transparent),
+    radial-gradient(1px 1px at 55% 60%,rgba(255,255,255,.4),transparent),
+    radial-gradient(1px 1px at 90% 15%,#fff,transparent),
+    radial-gradient(1px 1px at 10% 70%,rgba(255,255,255,.5),transparent);
+  animation:flash 4s ease infinite;
+}
+.inv-ground{
+  position:absolute;bottom:0;left:0;right:0;height:52px;
+  background:linear-gradient(180deg,#1E1B4B,#312e81);
+  border-top:3px solid #4C1D95;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.inv-cannon{font-size:2rem;animation:bounce .8s ease infinite;}
+.inv-cannon-label{color:#A5B4FC;font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px;}
+
+.inv-word{
+  position:absolute;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  cursor:pointer;
+  transition:opacity .3s;
+  animation:invDrop var(--fall-dur,6s) linear forwards;
+}
+@keyframes invDrop{
+  0%{transform:translateY(0);opacity:1;}
+  85%{opacity:1;}
+  100%{transform:translateY(var(--fall-dist,400px));opacity:0;}
+}
+.inv-bubble{
+  padding:10px 18px;border-radius:14px;
+  font-weight:900;font-size:1rem;
+  border:2.5px solid;
+  transition:.15s;box-shadow:var(--sh);
+  white-space:nowrap;
+}
+.inv-bubble:hover{transform:scale(1.1);}
+.inv-correct-bubble{background:#EDE9FE;border-color:var(--purple-m);color:var(--purple);}
+.inv-wrong-bubble{background:#FFE4E6;border-color:#FCA5A5;color:var(--red);}
+.inv-question-box{
+  background:#fff;border-radius:999px;
+  padding:4px 12px;font-size:.75rem;font-weight:700;color:var(--ink2);
+  border:1.5px solid #E5E7EB;
+}
+.inv-explode{
+  position:absolute;font-size:2rem;pointer-events:none;z-index:10;
+  animation:popBounce .5s ease forwards;
+}
+.inv-missed{
+  position:absolute;bottom:52px;left:50%;transform:translateX(-50%);
+  background:rgba(220,38,38,.8);color:#fff;border-radius:12px;
+  padding:6px 16px;font-weight:900;font-size:.85rem;
+  animation:shake .4s ease;pointer-events:none;z-index:20;
+}
+.inv-hud{
+  display:flex;gap:12px;margin-bottom:14px;flex-wrap:wrap;
+}
+.inv-stat{
+  background:var(--bg);border-radius:12px;padding:9px 18px;
+  border:2px solid #E5E7EB;flex:1;text-align:center;
+  box-shadow:var(--sh);min-width:80px;
+}
+.is-num{font-family:'Fredoka One',cursive;font-size:1.8rem;line-height:1;}
+.is-lbl{font-size:.7rem;color:var(--ink3);text-transform:uppercase;font-weight:800;}
+.inv-question-area{
+  background:linear-gradient(135deg,var(--purple-l),var(--blue-l));
+  border-radius:var(--rad);padding:16px 20px;
+  border:2px solid var(--purple-m);margin-bottom:14px;
+  text-align:center;
+}
+.iqa-label{font-size:.78rem;font-weight:800;color:var(--purple);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;}
+.iqa-q{font-family:'Fredoka One',cursive;font-size:1.3rem;color:var(--ink);}
+.iqa-hint{font-size:.82rem;color:var(--ink2);font-weight:600;margin-top:4px;}
+.inv-lives{font-size:1.8rem;letter-spacing:4px;}
+
+/* ── SHARED RESULT & UTILITY ── */
+.shared-result{
+  background:linear-gradient(135deg,#EEF2FF,#F5F3FF);
+  border-radius:var(--rad-lg);padding:36px;text-align:center;
+  border:3px solid #C7D2FE;box-shadow:var(--sh-lg);
+  animation:popBounce .5s ease;
+}
+.sr-emoji{font-size:4rem;animation:bounce 1s ease infinite;display:block;margin-bottom:8px;}
+.sr-title{font-family:'Fredoka One',cursive;font-size:2.2rem;color:var(--blue);margin-bottom:8px;}
+.sr-score{font-size:1rem;color:var(--ink2);font-weight:700;margin-bottom:20px;}
+.sr-grade{font-family:'Fredoka One',cursive;font-size:3rem;margin-bottom:6px;}
+.play-again{
+  padding:14px 36px;border-radius:14px;border:none;
+  font-family:'Nunito',sans-serif;font-weight:900;font-size:1.05rem;
+  background:linear-gradient(135deg,var(--blue),var(--purple));
+  color:#fff;cursor:pointer;box-shadow:0 6px 20px rgba(37,99,235,.35);
+  transition:.2s;margin:6px;
+}
+.play-again:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(37,99,235,.4);}
+.home-btn{
+  padding:14px 36px;border-radius:14px;border:2.5px solid #C7D2FE;
+  font-family:'Nunito',sans-serif;font-weight:900;font-size:1.05rem;
+  background:#fff;color:var(--blue);cursor:pointer;margin:6px;transition:.2s;
+}
+.home-btn:hover{background:var(--blue-l);}
+
+.btn-primary{
+  padding:12px 28px;border-radius:12px;border:none;
+  font-family:'Nunito',sans-serif;font-weight:800;font-size:.95rem;
+  cursor:pointer;transition:.2s;margin-right:10px;
+}
+.bp-blue{background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;box-shadow:0 4px 14px rgba(37,99,235,.3);}
+.bp-blue:hover{transform:translateY(-2px);}
+.bp-out{background:#fff;border:2.5px solid #CBD5E1;color:var(--ink2);}
+.bp-out:hover{background:var(--bg);border-color:var(--blue-m);color:var(--blue);}
+</style>
+</head>
+<body>
+
+<!-- ===============================================================
+     LANDING PAGE
+=============================================================== -->
+<div id="landing" class="landing">
+  <div class="land-top">
+    <div class="land-badge">🎮 5 Epic Grammar Games</div>
+    <h1 class="land-h1"><span class="c1">Play.</span> <span class="c2">Learn.</span> <span class="c3">Win!</span></h1>
+    <p class="land-sub">Master Adverbs of Frequency & Questions Word Order through super fun, fast-paced games!</p>
+    <div class="topic-chips">
+      <div class="tc tc-b">📊 Adverbs of Frequency</div>
+      <div class="tc tc-p">❓ Word Order in Questions</div>
+    </div>
+  </div>
+
+  <div class="games-grid">
+    <!-- Card 1 -->
+    <div class="game-card" style="animation-delay:.05s" onclick="openGame(1)">
+      <div class="gc-banner gc-b1">⚡</div>
+      <div class="gc-body">
+        <div class="gc-num">Game 01</div>
+        <div class="gc-title">Frequency Flicker</div>
+        <div class="gc-desc">Lightning-fast speed quiz! A sentence flashes on screen — pick the RIGHT adverb of frequency before time runs out. Build combos for bonus points!</div>
+        <div class="gc-topics"><span class="gt gt-a">Adverbs</span></div>
+        <button class="gc-btn btn-blue">⚡ Play Now</button>
+      </div>
+    </div>
+    <!-- Card 2 -->
+    <div class="game-card" style="animation-delay:.1s" onclick="openGame(2)">
+      <div class="gc-banner gc-b2">🏗️</div>
+      <div class="gc-body">
+        <div class="gc-num">Game 02</div>
+        <div class="gc-title">Question Builder Race</div>
+        <div class="gc-desc">Tap words in the right order to build a correct question before the timer runs out! Can you go through all 10 rounds without mistakes?</div>
+        <div class="gc-topics"><span class="gt gt-q">Questions</span></div>
+        <button class="gc-btn btn-pink">🏗️ Race Now</button>
+      </div>
+    </div>
+    <!-- Card 3 -->
+    <div class="game-card" style="animation-delay:.15s" onclick="openGame(3)">
+      <div class="gc-banner gc-b3">🔗</div>
+      <div class="gc-body">
+        <div class="gc-num">Game 03</div>
+        <div class="gc-title">Frequency Chain</div>
+        <div class="gc-desc">Place the adverb in the RIGHT spot on the frequency scale! See the scale light up and chain correct answers for a bigger score. How long is your chain?</div>
+        <div class="gc-topics"><span class="gt gt-a">Adverbs</span></div>
+        <button class="gc-btn btn-green">🔗 Build Chain</button>
+      </div>
+    </div>
+    <!-- Card 4 -->
+    <div class="game-card" style="animation-delay:.2s" onclick="openGame(4)">
+      <div class="gc-banner gc-b4">🔍</div>
+      <div class="gc-body">
+        <div class="gc-num">Game 04</div>
+        <div class="gc-title">Grammar Detective</div>
+        <div class="gc-desc">Read the mystery story scene and figure out what question to ask! Find the right question type, earn detective badges, and crack every case!</div>
+        <div class="gc-topics"><span class="gt gt-a">Adverbs</span><span class="gt gt-q">Questions</span></div>
+        <button class="gc-btn btn-purple">🔍 Investigate</button>
+      </div>
+    </div>
+    <!-- Card 5 -->
+    <div class="game-card" style="animation-delay:.25s" onclick="openGame(5)">
+      <div class="gc-banner gc-b5">🚀</div>
+      <div class="gc-body">
+        <div class="gc-num">Game 05</div>
+        <div class="gc-title">Grammar Invaders</div>
+        <div class="gc-desc">Words are falling from space! Shoot the CORRECT one by tapping it before it hits the ground. Miss too many and it's game over!</div>
+        <div class="gc-topics"><span class="gt gt-a">Adverbs</span><span class="gt gt-q">Questions</span></div>
+        <button class="gc-btn btn-orange">🚀 Blast Off!</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===============================================================
+     GAME 1 — FREQUENCY FLICKER
+=============================================================== -->
+<div id="game1" class="game-screen">
+  <div class="gs-header">
+    <button class="gs-back" onclick="goHome()">← Home</button>
+    <div class="gs-title">⚡ Frequency Flicker</div>
+    <div class="gs-score-bar">
+      <div class="score-pill">Score: <span id="g1score">0</span></div>
+    </div>
+  </div>
+  <div class="gs-body">
+    <div id="g1play">
+      <div style="display:flex;gap:14px;margin-bottom:20px;flex-wrap:wrap;">
+        <div class="rib" style="flex:1;min-width:90px;">
+          <div class="rib-num" id="g1q">0</div><div class="rib-lbl">Question</div>
+        </div>
+        <div class="rib" style="flex:1;min-width:90px;">
+          <div class="rib-num" id="g1streak" style="color:var(--orange)">0</div><div class="rib-lbl">🔥 Streak</div>
+        </div>
+        <div class="rib" style="flex:1;min-width:90px;">
+          <div class="rib-num" id="g1lives" style="color:var(--red)">3</div><div class="rib-lbl">❤️ Lives</div>
+        </div>
+      </div>
+
+      <div class="flicker-stage" id="g1stage">
+        <div class="flicker-timer-ring">
+          <svg width="70" height="70" viewBox="0 0 70 70">
+            <circle class="ftr-track" cx="35" cy="35" r="28"/>
+            <circle class="ftr-fill" id="g1timerCircle" cx="35" cy="35" r="28" stroke-dasharray="175.93" stroke-dashoffset="0"/>
+          </svg>
+          <div class="ftr-num" id="g1timerNum">8</div>
+        </div>
+        <div class="flicker-sentence" id="g1sentence">Loading...</div>
+      </div>
+
+      <div class="flicker-choices" id="g1choices"></div>
+      <div class="streak-display" id="g1streakDisplay" style="display:none;">🔥 <span id="g1streakMsg"></span></div>
+    </div>
+
+    <div class="flicker-result" id="g1result">
+      <div class="result-trophy">🏆</div>
+      <div class="result-score" id="g1finalScore"></div>
+      <div class="result-msg" id="g1finalMsg"></div>
+      <button class="play-again" onclick="startGame1()">🔄 Play Again</button>
+      <button class="home-btn" onclick="goHome()">🏠 Home</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===============================================================
+     GAME 2 — QUESTION BUILDER RACE
+=============================================================== -->
+<div id="game2" class="game-screen">
+  <div class="gs-header">
+    <button class="gs-back" onclick="goHome()">← Home</button>
+    <div class="gs-title">🏗️ Question Builder Race</div>
+    <div class="gs-score-bar">
+      <div class="score-pill">Score: <span id="g2score">0</span></div>
+    </div>
+  </div>
+  <div class="gs-body">
+    <div id="g2play">
+      <div class="race-info-bar">
+        <div class="rib" style="flex:1;">
+          <div class="rib-num" id="g2round">1</div><div class="rib-lbl">Round</div>
+        </div>
+        <div class="rib" style="flex:1;">
+          <div class="rib-num" id="g2stars" style="color:var(--orange)">⭐⭐⭐</div><div class="rib-lbl">Stars</div>
+        </div>
+      </div>
+      <div class="race-progress" id="g2progress"></div>
+      <div class="race-stage">
+        <div class="race-prompt" id="g2prompt">Make a question from this information:</div>
+        <div class="race-clock">
+          <div class="rc-label">⏱️ Time</div>
+          <div class="rc-bar"><div class="rc-fill" id="g2timebar" style="width:100%"></div></div>
+          <div class="rc-num" id="g2timenum">15</div>
+        </div>
+        <div class="race-build-zone" id="g2zone">
+          <span class="rbz-ph" id="g2ph">Tap words below to build the question...</span>
+        </div>
+        <div class="race-word-pool" id="g2pool"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn-primary bp-blue" onclick="checkRace()">✅ Check!</button>
+          <button class="btn-primary bp-out" onclick="clearRace()">🗑️ Clear</button>
+        </div>
+        <div class="race-feedback" id="g2fb"></div>
+      </div>
+    </div>
+    <div id="g2result" style="display:none">
+      <div class="shared-result">
+        <span class="sr-emoji" id="g2emoji">🏆</span>
+        <div class="sr-title" id="g2rtitle">Race Complete!</div>
+        <div class="sr-grade" id="g2grade">A+</div>
+        <div class="sr-score" id="g2rscore"></div>
+        <button class="play-again" onclick="startGame2()">🔄 Race Again</button>
+        <button class="home-btn" onclick="goHome()">🏠 Home</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===============================================================
+     GAME 3 — FREQUENCY CHAIN
+=============================================================== -->
+<div id="game3" class="game-screen">
+  <div class="gs-header">
+    <button class="gs-back" onclick="goHome()">← Home</button>
+    <div class="gs-title">🔗 Frequency Chain</div>
+    <div class="gs-score-bar">
+      <div class="score-pill">Score: <span id="g3score">0</span></div>
+    </div>
+  </div>
+  <div class="gs-body">
+    <div id="g3play">
+      <div style="display:flex;gap:14px;margin-bottom:16px;flex-wrap:wrap;">
+        <div class="rib" style="flex:1;">
+          <div class="rib-num" id="g3chain" style="color:var(--orange)">0</div><div class="rib-lbl">🔗 Chain</div>
+        </div>
+        <div class="rib" style="flex:1;">
+          <div class="rib-num" id="g3round2">1</div><div class="rib-lbl">Round</div>
+        </div>
+        <div class="rib" style="flex:1;">
+          <div class="rib-num" id="g3lives2" style="color:var(--red)">❤️❤️❤️</div><div class="rib-lbl">Lives</div>
+        </div>
+      </div>
+
+      <div class="chain-canvas-wrap">
+        <div style="font-size:.82rem;font-weight:800;color:var(--ink3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;">Frequency Scale</div>
+        <div class="chain-scale">
+          <div class="cs-seg cs-always" id="cs-always">Always<br>100%</div>
+          <div class="cs-seg cs-usually" id="cs-usually">Usually<br>80%</div>
+          <div class="cs-seg cs-often" id="cs-often">Often<br>60%</div>
+          <div class="cs-seg cs-sometimes" id="cs-sometimes">Sometimes<br>40%</div>
+          <div class="cs-seg cs-rarely" id="cs-rarely">Rarely<br>15%</div>
+          <div class="cs-seg cs-never" id="cs-never">Never<br>0%</div>
+        </div>
+
+        <div style="text-align:center;margin-bottom:12px;">
+          <div style="font-size:.9rem;font-weight:800;color:var(--ink2);margin-bottom:8px;" id="g3task">What is the correct frequency for this sentence?</div>
+          <div class="chain-word" id="g3sentence">Loading...</div>
+        </div>
+
+        <div class="chain-slots" id="g3slots"></div>
+        <div class="chain-example" id="g3example"></div>
+      </div>
+
+      <div class="chain-round" id="g3roundInfo">Round 1 of 15</div>
+    </div>
+
+    <div id="g3result" style="display:none;">
+      <div class="shared-result">
+        <span class="sr-emoji" id="g3emoji">🔗</span>
+        <div class="sr-title">Chain Complete!</div>
+        <div class="sr-grade" id="g3grade">🏆</div>
+        <div class="sr-score" id="g3rscore"></div>
+        <button class="play-again" onclick="startGame3()">🔄 Play Again</button>
+        <button class="home-btn" onclick="goHome()">🏠 Home</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===============================================================
+     GAME 4 — GRAMMAR DETECTIVE
+=============================================================== -->
+<div id="game4" class="game-screen">
+  <div class="gs-header">
+    <button class="gs-back" onclick="goHome()">← Home</button>
+    <div class="gs-title">🔍 Grammar Detective</div>
+    <div class="gs-score-bar">
+      <div class="score-pill">Score: <span id="g4score">0</span></div>
+    </div>
+  </div>
+  <div class="gs-body">
+    <div id="g4play">
+      <div class="det-hud">
+        <div class="det-stat"><div class="ds-num" id="g4case">1</div><div class="ds-lbl">🔍 Case</div></div>
+        <div class="det-stat"><div class="ds-num" id="g4correct">0</div><div class="ds-lbl">✅ Solved</div></div>
+        <div class="det-stat"><div class="ds-num inv-lives" id="g4lives">❤️❤️❤️</div><div class="ds-lbl">Lives</div></div>
+      </div>
+
+      <div class="det-progress" id="g4progress"></div>
+
+      <div class="det-scene" id="g4scene">
+        <div class="det-badge" id="g4badge">CASE #1</div>
+        <div class="det-case" id="g4caseTitle">The Missing Cookie 🍪</div>
+        <div class="det-story" id="g4story"></div>
+        <div class="det-ask" id="g4ask"></div>
+        <div class="det-choices" id="g4choices"></div>
+        <div class="det-clue-reveal" id="g4reveal"></div>
+      </div>
+    </div>
+
+    <div class="det-result" id="g4result">
+      <div class="dr-rank" id="g4rank">🕵️</div>
+      <div class="dr-title" id="g4rtitle">Case Closed!</div>
+      <div class="dr-score" id="g4rscore"></div>
+      <button class="play-again" onclick="startGame4()">🔍 New Investigation</button>
+      <button class="home-btn" onclick="goHome()">🏠 Home</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===============================================================
+     GAME 5 — GRAMMAR INVADERS
+=============================================================== -->
+<div id="game5" class="game-screen">
+  <div class="gs-header">
+    <button class="gs-back" onclick="goHome()">← Home</button>
+    <div class="gs-title">🚀 Grammar Invaders</div>
+    <div class="gs-score-bar">
+      <div class="score-pill">Score: <span id="g5score">0</span></div>
+    </div>
+  </div>
+  <div class="gs-body">
+    <div id="g5play">
+      <div class="inv-hud">
+        <div class="inv-stat"><div class="is-num" id="g5sc">0</div><div class="is-lbl">Score</div></div>
+        <div class="inv-stat"><div class="is-num" id="g5level" style="color:var(--purple)">1</div><div class="is-lbl">Level</div></div>
+        <div class="inv-stat"><div class="is-num inv-lives" id="g5lives">🚀🚀🚀</div><div class="is-lbl">Ships</div></div>
+        <div class="inv-stat"><div class="is-num" id="g5combo" style="color:var(--orange)">x1</div><div class="is-lbl">Combo</div></div>
+      </div>
+
+      <div class="inv-question-area">
+        <div class="iqa-label">🎯 Destroy the CORRECT answer!</div>
+        <div class="iqa-q" id="g5question">Loading...</div>
+        <div class="iqa-hint" id="g5hint"></div>
+      </div>
+
+      <div class="inv-arena" id="g5arena">
+        <div class="inv-ground">
+          <div class="inv-cannon">🚀</div>
+          <div class="inv-cannon-label">Your Ship</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="g5result" style="display:none;">
+      <div class="shared-result">
+        <span class="sr-emoji" id="g5emoji">🚀</span>
+        <div class="sr-title">Mission Complete!</div>
+        <div class="sr-grade" id="g5grade">A+</div>
+        <div class="sr-score" id="g5rscore"></div>
+        <button class="play-again" onclick="startGame5()">🚀 New Mission</button>
+        <button class="home-btn" onclick="goHome()">🏠 Home</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONFETTI CONTAINER -->
+<div class="cf-container" id="cfBox"></div>
+
+<script>
+// ============================================================
+// UTILITY
+// ============================================================
+function goHome(){
+  document.querySelectorAll('.game-screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('landing').style.display='flex';
+  clearAllTimers();
+}
+function openGame(n){
+  document.getElementById('landing').style.display='none';
+  document.querySelectorAll('.game-screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('game'+n).classList.add('active');
+  window['startGame'+n]();
+}
+const allTimers=[];
+function clearAllTimers(){allTimers.forEach(t=>{clearInterval(t);clearTimeout(t);});}
+
+function confetti(count=50){
+  const colors=['#2563EB','#7C3AED','#DB2777','#059669','#D97706','#0891B2','#F59E0B'];
+  const box=document.getElementById('cfBox');
+  for(let i=0;i<count;i++){
+    const p=document.createElement('div');
+    p.className='cf-p';
+    const size=5+Math.random()*9;
+    const circle=Math.random()>.5;
+    p.style.cssText=`left:${Math.random()*100}%;top:-10px;width:${size}px;height:${size}px;
+    background:${colors[Math.floor(Math.random()*colors.length)]};
+    --dur:${1.2+Math.random()*.9}s;--delay:${Math.random()*.6}s;--fall-dist:110vh;
+    --br:${circle?'50%':'3px'};`;
+    box.appendChild(p);
+    setTimeout(()=>p.remove(),2500);
+  }
+}
+
+function showBurst(text,color='var(--orange)'){
+  const el=document.createElement('div');
+  el.className='combo-burst';
+  el.textContent=text;
+  el.style.color=color;
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),900);
+}
+
+function getGrade(pct){
+  if(pct>=90)return{g:'S 🌟',e:'🎉 INCREDIBLE! You\'re a grammar legend!',emoji:'🏆'};
+  if(pct>=75)return{g:'A 🥇',e:'⭐ Amazing! You really know your grammar!',emoji:'🎉'};
+  if(pct>=60)return{g:'B 🥈',e:'👍 Good job! Keep practicing!',emoji:'😊'};
+  if(pct>=40)return{g:'C 🥉',e:'📚 Not bad! Review the rules and try again!',emoji:'📚'};
+  return{g:'D 💪',e:'💪 Keep going! You\'re learning!',emoji:'🤔'};
+}
+
+// ============================================================
+// DATA
+// ============================================================
+const g1Data=[
+  {sentence:'She ___ eats breakfast. She does it every day!',answer:'always',opts:['always','never','sometimes','often'],ex:'always = 100%'},
+  {sentence:'I ___ watch TV on weekends — maybe once a month.',answer:'rarely',opts:['usually','rarely','always','often'],ex:'rarely = ~15%'},
+  {sentence:'They ___ play football after school — about 4 days a week!',answer:'usually',opts:['never','usually','rarely','sometimes'],ex:'usually = ~80%'},
+  {sentence:'He ___ drinks coffee — zero cups, ever!',answer:'never',opts:['never','always','often','usually'],ex:'never = 0%'},
+  {sentence:'We ___ go to the park. About half the time we do.',answer:'sometimes',opts:['sometimes','always','never','rarely'],ex:'sometimes = ~40%'},
+  {sentence:'Maria ___ does her homework. Almost every day!',answer:'usually',opts:['never','rarely','usually','sometimes'],ex:'usually = ~80%'},
+  {sentence:'Cats ___ sleep a lot — it\'s what they do!',answer:'always',opts:['rarely','always','sometimes','never'],ex:'always = 100%'},
+  {sentence:'I ___ eat broccoli. Yuck! Maybe once a year.',answer:'rarely',opts:['often','rarely','usually','always'],ex:'rarely = ~15%'},
+  {sentence:'Students ___ use their phones — about 60% of the time.',answer:'often',opts:['often','never','always','rarely'],ex:'often = ~60%'},
+  {sentence:'My dog ___ barks at strangers — every single time!',answer:'always',opts:['always','sometimes','rarely','never'],ex:'always = 100%'},
+  {sentence:'I ___ forget my keys at home. Very rarely!',answer:'rarely',opts:['always','usually','rarely','often'],ex:'rarely = ~15%'},
+  {sentence:'She ___ listens to music while studying. About 60%.',answer:'often',opts:['often','never','sometimes','always'],ex:'often = ~60%'},
+  {sentence:'He ___ eats vegetables — not once has he eaten them!',answer:'never',opts:['often','usually','never','sometimes'],ex:'never = 0%'},
+  {sentence:'We ___ go to the cinema on Fridays — most Fridays!',answer:'often',opts:['rarely','often','never','always'],ex:'often = ~60%'},
+  {sentence:'My sister ___ sings in the shower — every shower!',answer:'always',opts:['sometimes','always','rarely','often'],ex:'always = 100%'},
+];
+
+const g2Data=[
+  {prompt:'📘 Ask about what SHE eats (present)',words:['What','does','she','eat','?'],answer:'What does she eat ?',type:'WH Object',hint:'WH + does + she + verb'},
+  {prompt:'📘 Ask about WHETHER they like music (present)',words:['Do','they','like','music','?'],answer:'Do they like music ?',type:'Yes/No',hint:'Do + they + verb'},
+  {prompt:'📘 Ask about WHERE he lives (present)',words:['Where','does','he','live','?'],answer:'Where does he live ?',type:'WH Object',hint:'WH + does + he + verb'},
+  {prompt:'📘 Ask WHO called (person is the subject)',words:['Who','called','you','?'],answer:'Who called you ?',type:'WH Subject',hint:'Who + verb (no aux!)'},
+  {prompt:'📘 Ask about WHEN they went to the park (past)',words:['When','did','they','go','to','the','park','?'],answer:'When did they go to the park ?',type:'WH Object',hint:'WH + did + they + verb'},
+  {prompt:'📘 Ask WHETHER she finished homework (past)',words:['Did','she','finish','homework','?'],answer:'Did she finish homework ?',type:'Yes/No Past',hint:'Did + she + base verb'},
+  {prompt:'📘 Ask WHY he is late (present)',words:['Why','is','he','late','?'],answer:'Why is he late ?',type:'WH + Be',hint:'WH + is + subject'},
+  {prompt:'📘 Ask WHAT happened (subject = what)',words:['What','happened','here','?'],answer:'What happened here ?',type:'WH Subject',hint:'What + verb (no aux!)'},
+  {prompt:'📘 Ask WHETHER they ARE happy (present be)',words:['Are','they','happy','?'],answer:'Are they happy ?',type:'Yes/No Be',hint:'Are + they + adj'},
+  {prompt:'📘 Ask HOW you come to school (present)',words:['How','do','you','come','to','school','?'],answer:'How do you come to school ?',type:'WH Object',hint:'WH + do + you + verb'},
+];
+
+const g3Data=[
+  {sentence:'She always brushes her teeth.',adverb:'always',freq:100},
+  {sentence:'He never eats fish.',adverb:'never',freq:0},
+  {sentence:'They sometimes play chess.',adverb:'sometimes',freq:40},
+  {sentence:'We usually have pizza on Fridays.',adverb:'usually',freq:80},
+  {sentence:'I rarely watch horror movies.',adverb:'rarely',freq:15},
+  {sentence:'She often reads before sleeping.',adverb:'often',freq:60},
+  {sentence:'Dogs always love their owners.',adverb:'always',freq:100},
+  {sentence:'He never drinks soda.',adverb:'never',freq:0},
+  {sentence:'We sometimes go to the beach.',adverb:'sometimes',freq:40},
+  {sentence:'My teacher usually arrives early.',adverb:'usually',freq:80},
+  {sentence:'She rarely misses a class.',adverb:'rarely',freq:15},
+  {sentence:'They often sing in the car.',adverb:'often',freq:60},
+  {sentence:'I always say good morning.',adverb:'always',freq:100},
+  {sentence:'He never forgets birthdays.',adverb:'never',freq:0},
+  {sentence:'We usually eat dinner together.',adverb:'usually',freq:80},
+];
+
+const g4Cases=[
+  {badge:'CASE #1',title:'The Disappearing Cookies 🍪',story:'Maria came home from school and went to the kitchen. The cookie jar was <span class="clue">completely empty</span>. Her little brother was in his room with <span class="clue">chocolate on his face</span>. He had crumbs all over his shirt.',ask:'🕵️ What question should you ask the brother?',choices:['Did you eat the cookies?','Who eat the cookies?','Do you eat the cookies?','Where cookies are?'],answer:0,reveal:'✅ Did + you + eat = Yes/No past question. We use "did" for past tense!',type:'Yes/No Past'},
+  {badge:'CASE #2',title:'The Mystery Phone Call 📞',story:'During English class, a phone <span class="clue">started ringing</span>. The teacher looked surprised. Nobody moved. The ringing was coming from <span class="clue">inside the desk drawer</span>.',ask:'🕵️ Ask WHO made the phone ring (subject question)',choices:['Who did ring the phone?','Whose phone is ringing?','Who rang the phone?','How rang the phone?'],answer:2,reveal:'✅ "Who rang the phone?" — WHO is the subject, so NO auxiliary (did). Just Who + rang.'},
+  {badge:'CASE #3',title:'The Sleepy Student 😴',story:'Carlos is <span class="clue">sleeping at his desk</span> in class. He is snoring softly. The teacher walks over. She is <span class="clue">very surprised</span> because Carlos is normally an excellent student.',ask:'🕵️ Ask WHY Carlos is sleeping (WH Object Q)',choices:['Why Carlos sleeping?','Why is Carlos sleeping?','Why does Carlos sleep?','Where Carlos is?'],answer:1,reveal:'✅ Why + IS + Carlos + sleeping? With "be" verb, we invert: be verb comes BEFORE the subject!'},
+  {badge:'CASE #4',title:'The Champion Trophy 🏆',story:'Someone left a <span class="clue">golden trophy</span> in the school hall. Nobody knows who it belongs to. It has the inscription "Best Chess Player" and the year <span class="clue">2024</span> on it.',ask:'🕵️ Ask WHOSE trophy it is (possession question)',choices:['Who trophy is this?','Whose trophy is this?','Which trophy is this?','Who is this trophy?'],answer:1,reveal:'✅ WHOSE = asking about possession. Whose + noun + is + this?'},
+  {badge:'CASE #5',title:'The Empty Classroom 🏫',story:'It is Tuesday morning. The classroom is <span class="clue">completely empty</span>. All the students are gone. The teacher checks the time — it\'s 9:00 AM, class should have started at <span class="clue">8:30 AM</span>.',ask:'🕵️ Ask WHERE the students went (WH Object Q)',choices:['Where students go?','Where did the students go?','Where do the students go?','Who did the students go?'],answer:1,reveal:'✅ Where + DID + students + go? Past WH Object question. Always use base form after did!'},
+  {badge:'CASE #6',title:'The Secret Snack 🍕',story:'Someone has been eating pizza during lunch <span class="clue">every single day</span> this week — all five days! The detective needs to know how often this person eats pizza.',ask:'🕵️ Which adverb of frequency describes 5 out of 5 days?',choices:['Sometimes (40%)','Usually (80%)','Rarely (15%)','Always (100%)'],answer:3,reveal:'✅ ALWAYS = 100% of the time. Every single day = always!'},
+  {badge:'CASE #7',title:'The Early Bird 🐦',story:'The school janitor noticed that one student <span class="clue">arrived at school before everyone else</span>, at 7 AM, on Monday, Wednesday, and Friday — three out of five days.',ask:'🕵️ Which adverb of frequency fits 3 out of 5 days?',choices:['Never (0%)','Always (100%)','Often (60%)','Rarely (15%)'],answer:2,reveal:'✅ OFTEN = about 60% of the time. 3 out of 5 = 60% = often!'},
+  {badge:'CASE #8',title:'The Missing Answer 📝',story:'In the grammar test, a student wrote: "What she does eat?" The teacher marked it wrong. The detective must find the CORRECT version of this WH Object question.',ask:'🕵️ What is the CORRECT question?',choices:['What she eats?','What does she eat?','What is she eating always?','She what eats?'],answer:1,reveal:'✅ WH Object: What + DOES + she + eat? Auxiliary must come BEFORE the subject!'},
+];
+
+const g5Data=[
+  {q:'Choose the CORRECT adverb for "0% of the time"',hint:'Zero times, not ever!',correct:'never',wrongs:['always','usually','often']},
+  {q:'Choose the CORRECT adverb for "100% of the time"',hint:'Every single time!',correct:'always',wrongs:['never','sometimes','rarely']},
+  {q:'Which auxiliary makes a Yes/No question with "she"?',hint:'He / She / It (present)',correct:'Does',wrongs:['Do','Did','Are']},
+  {q:'WH Subject Q: "Who ___ the match?" (past)',hint:'Subject Q — which word fits?',correct:'won',wrongs:['did win','does win','wins did']},
+  {q:'About 80% — which adverb?',hint:'Most of the time',correct:'usually',wrongs:['often','sometimes','rarely']},
+  {q:'"___ do you live?" — what starts this question?',hint:'Asking about place',correct:'Where',wrongs:['Why','When','Who']},
+  {q:'About 40% — which adverb?',hint:'About half the time',correct:'sometimes',wrongs:['often','usually','always']},
+  {q:'Which auxiliary for past Yes/No questions?',hint:'All subjects, past tense',correct:'Did',wrongs:['Does','Do','Was']},
+  {q:'About 15% — which adverb?',hint:'Not very often at all',correct:'rarely',wrongs:['often','sometimes','usually']},
+  {q:'"___ called you?" — this is a WH Subject Q.',hint:'Asking about a person (subject)',correct:'Who',wrongs:['Whose','Where','What did']},
+  {q:'About 60% — which adverb?',hint:'More than half the time',correct:'often',wrongs:['always','rarely','sometimes']},
+  {q:'"___ does she eat?" — what WH word fits?',hint:'Asking about a thing',correct:'What',wrongs:['When','Where','Which']},
+];
+
+// ============================================================
+// GAME 1 — FREQUENCY FLICKER
+// ============================================================
+let g1={q:0,score:0,streak:0,lives:3,timer:null,timerVal:0,answered:false};
+
+function startGame1(){
+  clearAllTimers();
+  g1={q:0,score:0,streak:0,lives:3,timer:null,timerVal:0,answered:false};
+  document.getElementById('g1play').style.display='block';
+  document.getElementById('g1result').style.display='none';
+  document.getElementById('g1score').textContent=0;
+  g1.shuffled=[...g1Data].sort(()=>Math.random()-.5);
+  nextG1();
+}
+
+function nextG1(){
+  if(g1.lives<=0||g1.q>=15){endGame1();return;}
+  const item=g1.shuffled[g1.q%g1.shuffled.length];
+  g1.current=item;g1.answered=false;
+  document.getElementById('g1q').textContent=g1.q+1;
+  document.getElementById('g1streak').textContent=g1.streak;
+  document.getElementById('g1lives').textContent=g1.lives;
+
+  const sent=item.sentence.replace('___','<span class="flicker-blank">___</span>');
+  document.getElementById('g1sentence').innerHTML=sent;
+
+  // choices
+  const shuffled=[...item.opts].sort(()=>Math.random()-.5);
+  document.getElementById('g1choices').innerHTML=shuffled.map(o=>
+    `<button class="fc-btn" onclick="answerG1('${o}')">${o}</button>`
+  ).join('');
+
+  // timer
+  clearInterval(g1.timer);
+  g1.timerVal=8;
+  const circ=document.getElementById('g1timerCircle');
+  const total=175.93;
+  circ.style.stroke='#2563EB';
+  g1.timer=setInterval(()=>{
+    g1.timerVal-=0.1;
+    const offset=total*(1-g1.timerVal/8);
+    circ.style.strokeDashoffset=offset;
+    document.getElementById('g1timerNum').textContent=Math.ceil(g1.timerVal);
+    if(g1.timerVal<=3)circ.style.stroke='#DC2626';
+    if(g1.timerVal<=0){
+      clearInterval(g1.timer);
+      if(!g1.answered){timeOutG1();}
+    }
+  },100);
+  allTimers.push(g1.timer);
+}
+
+function answerG1(choice){
+  if(g1.answered)return;
+  g1.answered=true;
+  clearInterval(g1.timer);
+  const btns=document.querySelectorAll('.fc-btn');
+  btns.forEach(b=>{b.disabled=true;if(b.textContent===choice)b.classList.add(choice===g1.current.answer?'hit':'miss');if(b.textContent===g1.current.answer)b.classList.add('hit');});
+  if(choice===g1.current.answer){
+    g1.streak++;
+    const bonus=g1.streak>=3?g1.streak*2:1;
+    g1.score+=10*bonus;
+    document.getElementById('g1score').textContent=g1.score;
+    if(g1.streak>=3){showBurst(`🔥 x${g1.streak} COMBO! +${10*bonus}`,'var(--orange)');}
+    else{showBurst('+10 ✅','var(--green)');}
+    confetti(20);
+  }else{
+    g1.streak=0;g1.lives--;
+    showBurst('❌ Miss!','var(--red)');
+  }
+  g1.q++;
+  const sd=document.getElementById('g1streakDisplay');
+  if(g1.streak>=3){sd.style.display='block';document.getElementById('g1streakMsg').textContent=`🔥 ${g1.streak} in a row! Keep going!`;}
+  else sd.style.display='none';
+  setTimeout(nextG1,1000);
+}
+
+function timeOutG1(){
+  g1.streak=0;g1.lives--;
+  const btns=document.querySelectorAll('.fc-btn');
+  btns.forEach(b=>{b.disabled=true;if(b.textContent===g1.current.answer)b.classList.add('hit');});
+  showBurst('⏰ Too slow!','var(--red)');
+  g1.q++;
+  setTimeout(nextG1,1000);
+}
+
+function endGame1(){
+  clearInterval(g1.timer);
+  document.getElementById('g1play').style.display='none';
+  const result=document.getElementById('g1result');
+  result.style.display='block';
+  const pct=Math.round(g1.score/(15*10)*100);
+  const gr=getGrade(Math.min(pct,100));
+  document.getElementById('g1finalScore').textContent=`Score: ${g1.score} pts`;
+  document.getElementById('g1finalMsg').textContent=`${gr.e} Grade: ${gr.g}`;
+  result.querySelector('.result-trophy').textContent=gr.emoji;
+  confetti(70);
+}
+
+// ============================================================
+// GAME 2 — QUESTION BUILDER RACE
+// ============================================================
+let g2={round:0,score:0,stars:3,placed:[],timerInt:null,timeLeft:0};
+
+function startGame2(){
+  clearAllTimers();
+  g2={round:0,score:0,stars:3,placed:[],timerInt:null,timeLeft:0};
+  g2.shuffled=[...g2Data].sort(()=>Math.random()-.5);
+  document.getElementById('g2play').style.display='block';
+  document.getElementById('g2result').style.display='none';
+  document.getElementById('g2score').textContent=0;
+  buildProgress();loadG2Round();
+}
+
+function buildProgress(){
+  const p=document.getElementById('g2progress');
+  p.innerHTML=g2.shuffled.map((_,i)=>`<div class="rp-dot ${i===0?'active':''}" id="rp-${i}"></div>`).join('');
+}
+
+function loadG2Round(){
+  if(g2.round>=g2.shuffled.length){endGame2();return;}
+  const item=g2.shuffled[g2.round];
+  g2.placed=[];g2.currentItem=item;
+  document.getElementById('g2round').textContent=g2.round+1;
+  document.getElementById('g2stars').textContent='⭐'.repeat(g2.stars);
+  document.getElementById('g2prompt').textContent=`📘 ${item.type} Question — ${item.prompt}`;
+  document.getElementById('g2fb').className='race-feedback';
+
+  // reset zone
+  const zone=document.getElementById('g2zone');
+  zone.className='race-build-zone';
+  zone.innerHTML='<span class="rbz-ph" id="g2ph">Tap words below to build the question...</span>';
+
+  // pool
+  const shuffled=[...item.words].sort(()=>Math.random()-.5);
+  document.getElementById('g2pool').innerHTML=shuffled.map(w=>`
+    <div class="race-w" id="pw2-${w.replace(/[^a-z0-9]/gi,'xx')}" onclick="placeG2Word(this,'${w}')">${w}</div>
+  `).join('');
+
+  // timer
+  clearInterval(g2.timerInt);
+  g2.timeLeft=15;
+  document.getElementById('g2timenum').textContent=15;
+  document.getElementById('g2timebar').style.width='100%';
+  document.getElementById('g2timebar').className='rc-fill';
+  g2.timerInt=setInterval(()=>{
+    g2.timeLeft--;
+    const pct=g2.timeLeft/15*100;
+    document.getElementById('g2timenum').textContent=g2.timeLeft;
+    document.getElementById('g2timebar').style.width=pct+'%';
+    if(g2.timeLeft<=5)document.getElementById('g2timebar').className='rc-fill warn';
+    if(g2.timeLeft<=0){clearInterval(g2.timerInt);timeOutG2();}
+  },1000);
+  allTimers.push(g2.timerInt);
+
+  // progress dots
+  for(let i=0;i<g2.shuffled.length;i++){
+    const d=document.getElementById('rp-'+i);
+    if(d)d.className='rp-dot'+(i<g2.round?' done':i===g2.round?' active':'');
+  }
+}
+
+function placeG2Word(btn,word){
+  if(btn.classList.contains('used'))return;
+  btn.classList.add('used');
+  g2.placed.push(word);
+  const zone=document.getElementById('g2zone');
+  const ph=document.getElementById('g2ph');if(ph)ph.remove();
+  zone.classList.add('has-w');
+  const chip=document.createElement('div');
+  chip.className='r-placed';chip.textContent=word;
+  chip.dataset.word=word;
+  chip.onclick=()=>{
+    chip.remove();btn.classList.remove('used');
+    g2.placed=g2.placed.filter(w=>w!==word);
+    if(!zone.querySelectorAll('.r-placed').length){zone.className='race-build-zone';zone.innerHTML='<span class="rbz-ph" id="g2ph">Tap words below to build the question...</span>';}
+  };
+  zone.appendChild(chip);
+}
+
+function clearRace(){
+  g2.placed=[];
+  const zone=document.getElementById('g2zone');
+  zone.className='race-build-zone';
+  zone.innerHTML='<span class="rbz-ph" id="g2ph">Tap words below to build the question...</span>';
+  document.querySelectorAll('.race-w').forEach(w=>w.classList.remove('used'));
+}
+
+function checkRace(){
+  clearInterval(g2.timerInt);
+  const sentence=g2.placed.join(' ');
+  const fb=document.getElementById('g2fb');
+  const timeBonus=Math.max(0,g2.timeLeft)*2;
+  if(sentence===g2.currentItem.answer){
+    g2.score+=20+timeBonus;
+    document.getElementById('g2score').textContent=g2.score;
+    fb.className='race-feedback rf-ok';
+    fb.textContent=`🎉 Correct! +${20+timeBonus} pts (${g2.timeLeft}s remaining bonus!) 💡 ${g2.currentItem.hint}`;
+    const dp=document.getElementById('rp-'+g2.round);if(dp){dp.className='rp-dot done';}
+    confetti(30);g2.round++;
+    setTimeout(loadG2Round,1600);
+  }else{
+    if(g2.stars>0)g2.stars--;
+    document.getElementById('g2stars').textContent='⭐'.repeat(g2.stars)+(g2.stars===0?'💔':'');
+    fb.className='race-feedback rf-no';
+    fb.textContent=`❌ Not quite! Correct: "${g2.currentItem.answer}" — 💡 ${g2.currentItem.hint}`;
+    const dp=document.getElementById('rp-'+g2.round);if(dp){dp.className='rp-dot fail';}
+    g2.round++;
+    setTimeout(loadG2Round,2000);
+  }
+}
+
+function timeOutG2(){
+  const fb=document.getElementById('g2fb');
+  fb.className='race-feedback rf-no';
+  fb.textContent=`⏰ Time's up! Correct: "${g2.currentItem.answer}"`;
+  if(g2.stars>0)g2.stars--;
+  const dp=document.getElementById('rp-'+g2.round);if(dp){dp.className='rp-dot fail';}
+  g2.round++;
+  setTimeout(loadG2Round,2000);
+}
+
+function endGame2(){
+  document.getElementById('g2play').style.display='none';
+  document.getElementById('g2result').style.display='block';
+  const pct=g2.score/(g2Data.length*22)*100;
+  const gr=getGrade(pct);
+  document.getElementById('g2emoji').textContent=gr.emoji;
+  document.getElementById('g2grade').textContent=gr.g;
+  document.getElementById('g2rscore').textContent=`Total: ${g2.score} pts | Stars: ${'⭐'.repeat(g2.stars)}`;
+  document.getElementById('g2rtitle').textContent=gr.e;
+  confetti(80);
+}
+
+// ============================================================
+// GAME 3 — FREQUENCY CHAIN
+// ============================================================
+let g3={round:0,chain:0,score:0,lives:3,answered:false};
+
+function startGame3(){
+  g3={round:0,chain:0,score:0,lives:3,answered:false};
+  g3.shuffled=[...g3Data].sort(()=>Math.random()-.5);
+  document.getElementById('g3play').style.display='block';
+  document.getElementById('g3result').style.display='none';
+  document.getElementById('g3score').textContent=0;
+  loadG3Round();
+}
+
+function loadG3Round(){
+  if(g3.lives<=0||g3.round>=g3.shuffled.length){endGame3();return;}
+  const item=g3.shuffled[g3.round];
+  g3.current=item;g3.answered=false;
+  document.getElementById('g3chain').textContent=g3.chain;
+  document.getElementById('g3round2').textContent=g3.round+1;
+  document.getElementById('g3lives2').textContent='❤️'.repeat(g3.lives);
+  document.getElementById('g3sentence').textContent=item.sentence;
+  document.getElementById('g3task').textContent=`What frequency does "${item.adverb}" represent?`;
+  document.getElementById('g3roundInfo').textContent=`Round ${g3.round+1} of ${g3.shuffled.length}`;
+  const ex=document.getElementById('g3example');ex.className='chain-example';
+
+  // reset scale highlights
+  ['always','usually','often','sometimes','rarely','never'].forEach(k=>{
+    document.getElementById('cs-'+k).classList.remove('highlight');
+  });
+
+  // build slots
+  const options=[
+    {label:'100% — Always',key:'always'},
+    {label:'80% — Usually',key:'usually'},
+    {label:'60% — Often',key:'often'},
+    {label:'40% — Sometimes',key:'sometimes'},
+    {label:'15% — Rarely',key:'rarely'},
+    {label:'0% — Never',key:'never'},
+  ].sort(()=>Math.random()-.5);
+
+  document.getElementById('g3slots').innerHTML=options.map(o=>`
+    <div class="chain-slot" onclick="answerG3('${o.key}')">${o.label}</div>
+  `).join('');
+}
+
+function answerG3(key){
+  if(g3.answered)return;
+  g3.answered=true;
+  const slots=document.querySelectorAll('.chain-slot');
+  slots.forEach(s=>{
+    s.style.pointerEvents='none';
+    if(s.textContent.includes(key))s.classList.add(key===g3.current.adverb?'chain-ok':'chain-no');
+    if(key!==g3.current.adverb&&s.textContent.includes(g3.current.adverb))s.classList.add('chain-ok');
+  });
+  document.getElementById('cs-'+g3.current.adverb).classList.add('highlight');
+
+  const ex=document.getElementById('g3example');
+  if(key===g3.current.adverb){
+    g3.chain++;g3.score+=10+(g3.chain*2);
+    document.getElementById('g3score').textContent=g3.score;
+    if(g3.chain>=3)showBurst(`🔗 Chain x${g3.chain}!`,'var(--teal)');
+    else showBurst('+10 ✅','var(--green)');
+    ex.textContent=`✅ "${g3.current.adverb}" = ${g3.current.freq}% of the time!`;
+    ex.className='chain-example show';
+    confetti(20);
+  }else{
+    g3.chain=0;g3.lives--;
+    ex.textContent=`❌ Correct: "${g3.current.adverb}" = ${g3.current.freq}%`;
+    ex.className='chain-example show';
+    ex.style.background='var(--red-l)';ex.style.borderColor='#FCA5A5';ex.style.color='#7F1D1D';
+    setTimeout(()=>{ex.style.background='';ex.style.borderColor='';ex.style.color='';},1500);
+  }
+  g3.round++;
+  setTimeout(loadG3Round,1800);
+}
+
+function endGame3(){
+  document.getElementById('g3play').style.display='none';
+  document.getElementById('g3result').style.display='block';
+  const pct=g3.score/(g3Data.length*10)*100;
+  const gr=getGrade(pct);
+  document.getElementById('g3emoji').textContent=gr.emoji;
+  document.getElementById('g3grade').textContent=gr.g;
+  document.getElementById('g3rscore').textContent=`Score: ${g3.score} pts | Max Chain: ${g3.chain} 🔗`;
+  confetti(70);
+}
+
+// ============================================================
+// GAME 4 — GRAMMAR DETECTIVE
+// ============================================================
+let g4={caseIdx:0,score:0,correct:0,lives:3,answered:false};
+
+function startGame4(){
+  g4={caseIdx:0,score:0,correct:0,lives:3,answered:false};
+  g4.shuffled=[...g4Cases].sort(()=>Math.random()-.5);
+  document.getElementById('g4play').style.display='block';
+  document.getElementById('g4result').style.display='none';
+  document.getElementById('g4score').textContent=0;
+  buildDetProgress();loadG4Case();
+}
+
+function buildDetProgress(){
+  document.getElementById('g4progress').innerHTML=g4Cases.map((_,i)=>`<div class="det-pip ${i===0?'active':''}" id="dp-${i}"></div>`).join('');
+}
+
+function loadG4Case(){
+  if(g4.caseIdx>=g4.shuffled.length||g4.lives<=0){endGame4();return;}
+  const c=g4.shuffled[g4.caseIdx];
+  g4.current=c;g4.answered=false;
+  document.getElementById('g4case').textContent=g4.caseIdx+1;
+  document.getElementById('g4correct').textContent=g4.correct;
+  document.getElementById('g4lives').textContent='❤️'.repeat(g4.lives);
+  document.getElementById('g4badge').textContent=c.badge;
+  document.getElementById('g4caseTitle').textContent=c.title;
+  document.getElementById('g4story').innerHTML=c.story;
+  document.getElementById('g4ask').textContent=c.ask;
+  document.getElementById('g4reveal').className='det-clue-reveal';
+  const shuffled=c.choices.map((ch,i)=>({ch,i})).sort(()=>Math.random()-.5);
+  document.getElementById('g4choices').innerHTML=shuffled.map(o=>`
+    <button class="det-choice" onclick="answerG4(${o.i},this)">${o.ch}</button>
+  `).join('');
+  // progress
+  for(let i=0;i<g4Cases.length;i++){
+    const p=document.getElementById('dp-'+i);
+    if(p)p.className='det-pip'+(i<g4.caseIdx?' done-ok':i===g4.caseIdx?' active':'');
+  }
+}
+
+function answerG4(idx,btn){
+  if(g4.answered)return;
+  g4.answered=true;
+  document.querySelectorAll('.det-choice').forEach(b=>b.disabled=true);
+  const correct=idx===g4.current.answer;
+  btn.classList.add(correct?'solved':'busted');
+  // show correct
+  document.querySelectorAll('.det-choice').forEach((b,bi)=>{});
+  const reveal=document.getElementById('g4reveal');
+  reveal.textContent=g4.current.reveal;
+  reveal.classList.add('show');
+  if(correct){
+    g4.score+=15;g4.correct++;
+    document.getElementById('g4score').textContent=g4.score;
+    showBurst('🔍 Case Solved! +15','var(--green)');
+    confetti(25);
+  }else{
+    g4.lives--;
+    document.getElementById('g4lives').textContent='❤️'.repeat(g4.lives);
+    showBurst('❌ Wrong Lead!','var(--red)');
+  }
+  const dp=document.getElementById('dp-'+g4.caseIdx);
+  if(dp)dp.className='det-pip '+(correct?'done-ok':'done-no');
+  g4.caseIdx++;
+  setTimeout(loadG4Case,2200);
+}
+
+function endGame4(){
+  document.getElementById('g4play').style.display='none';
+  const res=document.getElementById('g4result');
+  res.style.display='block';
+  const pct=g4.correct/g4Cases.length*100;
+  const ranks=['🥉 Rookie Detective','🥈 Detective','🥇 Senior Detective','🏆 Chief Inspector','🌟 Super Sleuth!'];
+  const rank=pct>=90?ranks[4]:pct>=70?ranks[3]:pct>=50?ranks[2]:pct>=30?ranks[1]:ranks[0];
+  document.getElementById('g4rank').textContent=pct>=70?'🕵️‍♂️':'🕵️';
+  document.getElementById('g4rtitle').textContent=rank;
+  document.getElementById('g4rscore').textContent=`Solved: ${g4.correct}/${g4Cases.length} cases | Score: ${g4.score} pts`;
+  confetti(70);
+}
+
+// ============================================================
+// GAME 5 — GRAMMAR INVADERS
+// ============================================================
+let g5={score:0,level:1,lives:3,combo:1,active:false,spawnTimer:null,qIdx:0,wordEls:[],answered:false};
+
+function startGame5(){
+  clearAllTimers();
+  g5={score:0,level:1,lives:3,combo:1,active:false,spawnTimer:null,qIdx:0,wordEls:[],answered:false};
+  g5.shuffled=[...g5Data].sort(()=>Math.random()-.5);
+  document.getElementById('g5play').style.display='block';
+  document.getElementById('g5result').style.display='none';
+  document.getElementById('g5score').textContent=0;
+  document.getElementById('g5sc').textContent=0;
+  loadG5Question();
+}
+
+function loadG5Question(){
+  if(g5.qIdx>=g5.shuffled.length){g5.qIdx=0;g5.level++;}
+  const item=g5.shuffled[g5.qIdx];
+  g5.currentItem=item;
+  document.getElementById('g5question').textContent=item.q;
+  document.getElementById('g5hint').textContent='💡 '+item.hint;
+  document.getElementById('g5level').textContent=g5.level;
+  g5.combo=Math.max(1,g5.combo);
+  document.getElementById('g5combo').textContent='x'+g5.combo;
+  g5.answered=false;
+  clearArena();
+  spawnWords();
+}
+
+function clearArena(){
+  const arena=document.getElementById('g5arena');
+  arena.querySelectorAll('.inv-word,.inv-explode,.inv-missed').forEach(e=>e.remove());
+  g5.wordEls=[];
+}
+
+function spawnWords(){
+  const item=g5.currentItem;
+  const allWords=[item.correct,...item.wrongs].sort(()=>Math.random()-.5);
+  const arena=document.getElementById('g5arena');
+  const fallDur=Math.max(3,6-g5.level*0.5);
+
+  allWords.forEach((word,i)=>{
+    setTimeout(()=>{
+      if(g5.answered)return;
+      const el=document.createElement('div');
+      el.className='inv-word';
+      const isCorrect=word===item.correct;
+      const left=10+Math.random()*75;
+      el.style.cssText=`left:${left}%;top:-80px;--fall-dur:${fallDur+(Math.random()*.8)}s;--fall-dist:${arena.offsetHeight-30}px;`;
+
+      el.innerHTML=`
+        <div class="inv-bubble ${isCorrect?'inv-correct-bubble':'inv-wrong-bubble'}">${word}</div>
+        <div class="inv-question-box">${isCorrect?'✅ correct?':'❌ wrong?'}</div>
+      `;
+      // override labels to not spoil
+      el.innerHTML=`<div class="inv-bubble" style="background:#fff;border-color:#C7D2FE;color:var(--ink);">${word}</div>`;
+
+      el.addEventListener('click',()=>hitInvader(el,word,isCorrect));
+      arena.appendChild(el);
+      g5.wordEls.push({el,word,isCorrect});
+
+      // detect missed (hit ground)
+      el.addEventListener('animationend',()=>{
+        if(g5.answered||!el.isConnected)return;
+        if(isCorrect){
+          // correct word escaped!
+          el.remove();
+          missedInvader();
+        }else{
+          el.remove();
+        }
+      });
+    },i*700+Math.random()*300);
+  });
+}
+
+function hitInvader(el,word,isCorrect){
+  if(g5.answered)return;
+  const rect=el.getBoundingClientRect();
+  const arena=document.getElementById('g5arena');
+  const arenaRect=arena.getBoundingClientRect();
+  const ex=document.createElement('div');
+  ex.className='inv-explode';
+  ex.textContent=isCorrect?'💥':'💨';
+  ex.style.left=(rect.left-arenaRect.left+20)+'px';
+  ex.style.top=(rect.top-arenaRect.top)+'px';
+  arena.appendChild(ex);
+  setTimeout(()=>ex.remove(),600);
+  el.remove();
+
+  if(isCorrect){
+    g5.answered=true;
+    g5.score+=10*g5.combo;g5.combo++;
+    document.getElementById('g5score').textContent=g5.score;
+    document.getElementById('g5sc').textContent=g5.score;
+    document.getElementById('g5combo').textContent='x'+g5.combo;
+    showBurst(`💥 +${10*(g5.combo-1)} x${g5.combo-1}`,'var(--purple)');
+    confetti(20);
+    g5.qIdx++;
+    setTimeout(()=>{clearArena();loadG5Question();},1200);
+  }else{
+    g5.combo=1;document.getElementById('g5combo').textContent='x1';
+    showBurst('❌ Wrong!','var(--red)');
+    // penalty: briefly show correct label
+    g5.wordEls.forEach(w=>{
+      if(w.isCorrect&&w.el.isConnected){
+        w.el.querySelector('.inv-bubble').style.background='#D1FAE5';
+        w.el.querySelector('.inv-bubble').style.borderColor='#6EE7B7';
+        w.el.querySelector('.inv-bubble').style.color='#065F46';
+      }
+    });
+  }
+}
+
+function missedInvader(){
+  if(g5.answered)return;
+  g5.lives--;
+  document.getElementById('g5lives').textContent='🚀'.repeat(Math.max(0,g5.lives));
+  g5.combo=1;document.getElementById('g5combo').textContent='x1';
+  if(g5.lives<=0){endGame5();return;}
+  const arena=document.getElementById('g5arena');
+  const missed=document.createElement('div');
+  missed.className='inv-missed';
+  missed.textContent='💥 Correct answer escaped!';
+  arena.appendChild(missed);
+  setTimeout(()=>{missed.remove();if(!g5.answered){g5.answered=true;g5.qIdx++;setTimeout(()=>{clearArena();loadG5Question();},500);}},1500);
+}
+
+function endGame5(){
+  g5.active=false;clearAllTimers();clearArena();
+  document.getElementById('g5play').style.display='none';
+  document.getElementById('g5result').style.display='block';
+  const gr=getGrade(Math.min(g5.score/5,100));
+  document.getElementById('g5emoji').textContent=gr.emoji;
+  document.getElementById('g5grade').textContent=gr.g;
+  document.getElementById('g5rscore').textContent=`Score: ${g5.score} pts | Reached Level ${g5.level}`;
+  confetti(80);
+}
+
+// init stagger
+document.querySelectorAll('.game-card').forEach((c,i)=>{c.style.animationDelay=i*0.08+'s';});
+</script>
+</body>
+</html>
